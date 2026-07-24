@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Mock Seed Data with Player Points for Leaderboard
+// Mock Seed Data
 // ---------------------------------------------------------------------------
 const SEED_USERS = [
   { id: "usr_8f2a", username: "ShadowRider99", email: "shadowrider99@mail.com", status: "active", online: true, joinDate: "2024-01-14", lastActive: "2m ago", playtime: "312h", points: 98400 },
@@ -19,6 +19,7 @@ const STATUS_META = {
   suspended: { label: "Suspended", fg: "var(--warn)" },
   banned:    { label: "Banned", fg: "var(--danger)" },
 };
+
 const STATUS_BG = {
   active: "rgba(16,185,129,0.12)",
   suspended: "rgba(245,158,11,0.12)",
@@ -48,7 +49,7 @@ function esc(str) {
 // ---------------------------------------------------------------------------
 const state = {
   authenticated: false,
-  authMode: "login", // 'login' | 'register'
+  authMode: "login",
   admin: null,
   users: SEED_USERS.slice(),
   query: "",
@@ -57,7 +58,7 @@ const state = {
   confirmAction: null,
   reason: "",
   log: [{ time: timeNow(), action: "SESSION_START", target: "—", admin: "System", reason: "Admin panel initialized" }],
-  tab: "home", // Updated tab order: 'home' | 'users' | 'analytics' | 'log'
+  tab: "home",
 };
 
 function getUser(id) { return state.users.find(u => u.id === id) || null; }
@@ -119,7 +120,9 @@ function renderAuth() {
   return `
     <div class="auth-wrapper">
       <div class="auth-card">
-        <div class="auth-brand">${icon("shield", 28)} KORRECT ADMIN</div>
+        <div class="auth-brand">
+          <img src="pictures/dashboard_icon.png" alt="Logo" class="auth-brand-img" /> Admin Dashboard
+        </div>
         <h2 style="font-size: 18px; margin-bottom: 6px; text-align: center;">${isReg ? "Create Admin Account" : "Admin Login"}</h2>
         <p style="font-size: 13px; color: var(--muted); margin-bottom: 24px; text-align: center;">
           ${isReg ? "Register a new administrative console user." : "Sign in with your administrative credentials."}
@@ -129,12 +132,12 @@ function renderAuth() {
           ${isReg ? `
             <div class="form-group">
               <label>Admin Username</label>
-              <input type="text" id="auth-username" placeholder="e.g. admin_korrect" required />
+              <input type="text" id="auth-username" placeholder="e.g. admin_user" required />
             </div>
           ` : ""}
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" id="auth-email" placeholder="admin@korrect.io" required />
+            <input type="email" id="auth-email" placeholder="admin@dashboard.io" required />
           </div>
           <div class="form-group">
             <label>Password</label>
@@ -173,14 +176,7 @@ function renderStatCard(iconName, label, value) {
 function renderLineBarChart() {
   const hours = ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00", "Now"];
   const barValues = [40, 25, 60, 85, 95, 70, 55];
-  const lineValues = [30, 45, 50, 75, 85, 90, 65]; // Line trends
-
-  // Generating SVG points for line chart
-  const points = lineValues.map((val, idx) => {
-    const x = (idx / (lineValues.length - 1)) * 100;
-    const y = 100 - val; // inverted for SVG coordinates
-    return `${x}%,${y}%`;
-  }).join(" ");
+  const lineValues = [30, 45, 50, 75, 85, 90, 65];
 
   return `
     <div class="chart-card">
@@ -203,7 +199,7 @@ function renderLineBarChart() {
   `;
 }
 
-// Leaderboard Display (Highest Points System)
+// Leaderboard Display
 function renderLeaderboard() {
   const topUsers = state.users.slice().sort((a, b) => b.points - a.points).slice(0, 5);
   
@@ -409,7 +405,10 @@ function render() {
   root.innerHTML = `
     <div class="root">
       <aside class="sidebar">
-        <div class="brand">${icon("shield", 22)}<span>KORRECT<br/>Admin Dashboard</span></div>
+        <div class="brand">
+          <img src="pictures/dashboard_icon.png" alt="Logo" class="brand-img" />
+          <span>Admin Dashboard</span>
+        </div>
         
         <div class="admin-profile">
           <div class="admin-avatar">${esc((state.admin?.username || "A").slice(0, 2).toUpperCase())}</div>

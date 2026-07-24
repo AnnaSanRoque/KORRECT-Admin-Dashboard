@@ -123,6 +123,19 @@ button, input, textarea { font: inherit; }
   border-bottom: 1px solid var(--border);
 }
 
+/* Custom PNG logo sizing */
+.brand-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.auth-brand-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .brand span {
   font-family: var(--font-display);
   font-weight: 700;
